@@ -1,0 +1,18 @@
+/* HooksComponents.css - автор: Мякишев Максим Николаевич */
+.hooks-counter { display: flex; align-items: center; gap: .75rem; }
+.hooks-counter span { font-size: 1.5rem; font-weight: 700; min-width: 3rem; text-align: center; }
+.hooks-btn, .hooks-counter button, .profile-form button, .effect-demo button, .theme-toggle button {
+  background: #4c51bf; color: #fff; border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer;
+}
+
+.profile-form { display: flex; flex-direction: column; gap: .5rem; max-width: 360px; }
+.profile-form input, .profile-form textarea { padding: 8px; border: 1px solid #cbd5e0; border-radius: 6px; font: inherit; }
+.profile-preview { padding: .75rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
+
+.effect-demo { display: flex; flex-direction: column; gap: .5rem; }
+.effect-log { margin: 0; padding-left: 1.2rem; font-family: Consolas, monospace; font-size: .85rem; max-height: 140px; overflow: auto; }
+
+.theme-box { padding: 1rem; border-radius: 8px; display: flex; align-items: center; gap: 1rem; transition: background .3s, color .3s; }
+.theme-box.light { background: #fff; color: #2d3748; border: 1px solid #e2e8f0; }
+.theme-box.dark { background: #1a202c; color: #f7fafc; }
+.custom-hook-box { padding: .75rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; gap: .5rem; }

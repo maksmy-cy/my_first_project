@@ -1,0 +1,12 @@
+/* LifecycleComponents.css - автор: Мякишев Максим Николаевич */
+.timer { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.timer-display { font-family: Consolas, monospace; font-size: 2rem; min-width: 7rem; }
+.lc-btn, .timer button, .fetcher button { background: #4c51bf; color: #fff; border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+.timer button:disabled { background: #a0aec0; cursor: not-allowed; }
+
+.window-size { padding: .75rem 1rem; background: #e6fffa; border-left: 4px solid #319795; border-radius: 6px; }
+
+.fetcher-list { max-height: 180px; overflow: auto; margin: .5rem 0 0; padding-left: 1.2rem; }
+.fetcher-error { color: #e53e3e; }
+.fetcher-loading { color: #718096; }
+.lc-btn { margin-bottom: .5rem; }

@@ -1,0 +1,12 @@
+{
+  "name": "node-server-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №19: Node.js создание простого сервера — Мякишев Максим Николаевич",
+  "main": "src/server.js",
+  "author": "Мякишев Максим Николаевич",
+  "scripts": {
+    "start": "node src/server.js",
+    "advanced": "node src/advanced-server.js"
+  },
+  "license": "ISC"
+}

@@ -1,0 +1,25 @@
+# Примеры cURL запросов к Node.js API (ПР №19 — Мякишев Максим Николаевич)
+
+# 1. Получить приветствие и список эндпоинтов
+curl -i -X GET http://localhost:3000/
+
+# 2. Получить список всех пользователей
+curl -i -X GET http://localhost:3000/api/users
+
+# 3. Получить конкретного пользователя по ID (например, ID = 1)
+curl -i -X GET http://localhost:3000/api/users/1
+
+# 4. Создать нового пользователя (POST)
+curl -i -X POST http://localhost:3000/api/users   -H "Content-Type: application/json"   -d '{"name":"Максим Мякишев","email":"maxim@example.com"}'
+
+# 5. Обновить данные пользователя (PUT)
+curl -i -X PUT http://localhost:3000/api/users/1   -H "Content-Type: application/json"   -d '{"name":"Иван Обновлённый","email":"ivan.new@example.com"}'
+
+# 6. Удалить пользователя по ID (DELETE)
+curl -i -X DELETE http://localhost:3000/api/users/2
+
+# 7. Получить статус сервера
+curl -i -X GET http://localhost:3000/api/status
+
+# 8. Проверка несуществующего маршрута (404)
+curl -i -X GET http://localhost:3000/api/unknown

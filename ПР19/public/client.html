@@ -1,0 +1,136 @@
+<!-- Студент: Мякишев Максим Николаевич | Практическая работа №19 -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестирование Node.js сервера</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .section { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+    button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+    pre { background: #f5f5f5; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    input, textarea { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Тестирование Node.js API</h1>
+
+    <div class="section">
+      <h2>Получить всех пользователей</h2>
+      <button onclick="getUsers()">GET /api/users</button>
+      <pre id="usersResult"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Создать пользователя</h2>
+      <input type="text" id="userName" placeholder="Имя" />
+      <input type="email" id="userEmail" placeholder="Email" />
+      <button onclick="createUser()">POST /api/users</button>
+      <pre id="createResult"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Работа с конкретным пользователем</h2>
+      <input type="number" id="userId" placeholder="ID пользователя" min="1" />
+      <button onclick="getUser()">GET пользователя</button>
+      <button onclick="updateUser()">PUT пользователя</button>
+      <button onclick="deleteUser()">DELETE пользователя</button>
+      <pre id="userResult"></pre>
+    </div>
+
+    <div class="section">
+      <h2>Статус сервера</h2>
+      <button onclick="getStatus()">GET /api/status</button>
+      <pre id="statusResult"></pre>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+
+    async function makeRequest(url, options = {}) {
+      try {
+        const response = await fetch(url, {
+          headers: {
+            'Content-Type': 'application/json',
+            ...options.headers
+          },
+          ...options
+        });
+        const data = await response.json();
+        return { data, status: response.status };
+      } catch (error) {
+        return { error: error.message };
+      }
+    }
+
+    async function getUsers() {
+      const result = await makeRequest(`${API_BASE}/users`);
+      document.getElementById('usersResult').textContent = JSON.stringify(result, null, 2);
+    }
+
+    async function createUser() {
+      const name = document.getElementById('userName').value;
+      const email = document.getElementById('userEmail').value;
+
+      const result = await makeRequest(`${API_BASE}/users`, {
+        method: 'POST',
+        body: JSON.stringify({ name, email })
+      });
+
+      document.getElementById('createResult').textContent = JSON.stringify(result, null, 2);
+
+      // Очистка полей
+      document.getElementById('userName').value = '';
+      document.getElementById('userEmail').value = '';
+    }
+
+    async function getUser() {
+      const userId = document.getElementById('userId').value;
+      if (!userId) return alert('Введите ID пользователя');
+
+      const result = await makeRequest(`${API_BASE}/users/${userId}`);
+      document.getElementById('userResult').textContent = JSON.stringify(result, null, 2);
+    }
+
+    async function updateUser() {
+      const userId = document.getElementById('userId').value;
+      if (!userId) return alert('Введите ID пользователя');
+
+      const name = prompt('Новое имя:');
+      const email = prompt('Новый email:');
+
+      if (name && email) {
+        const result = await makeRequest(`${API_BASE}/users/${userId}`, {
+          method: 'PUT',
+          body: JSON.stringify({ name, email })
+        });
+        document.getElementById('userResult').textContent = JSON.stringify(result, null, 2);
+      }
+    }
+
+    async function deleteUser() {
+      const userId = document.getElementById('userId').value;
+      if (!userId) return alert('Введите ID пользователя');
+
+      if (confirm(`Удалить пользователя с ID ${userId}?`)) {
+        const result = await makeRequest(`${API_BASE}/users/${userId}`, {
+          method: 'DELETE'
+        });
+        document.getElementById('userResult').textContent = JSON.stringify(result, null, 2);
+      }
+    }
+
+    async function getStatus() {
+      const result = await makeRequest(`${API_BASE}/status`);
+      document.getElementById('statusResult').textContent = JSON.stringify(result, null, 2);
+    }
+
+    // Загружаем список пользователей при загрузке страницы
+    getUsers();
+  </script>
+</body>
+</html>

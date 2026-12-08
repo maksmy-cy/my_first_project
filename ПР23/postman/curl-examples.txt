@@ -1,0 +1,32 @@
+# Примеры curl-запросов для ПР23 (JWT аутентификация и авторизация)
+
+# 1. Регистрация обычного пользователя
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"securepassword","role":"user"}'
+
+# 2. Регистрация администратора
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.com","password":"adminpassword","role":"admin"}'
+
+# 3. Логин (получение JWT токена)
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"securepassword"}'
+
+# 4. Доступ к защищённому ресурсу (подставьте <TOKEN>)
+curl http://localhost:3000/api/protected \
+  -H "Authorization: Bearer <TOKEN>"
+
+# 5. Профиль пользователя
+curl http://localhost:3000/api/user/profile \
+  -H "Authorization: Bearer <TOKEN>"
+
+# 6. Панель администратора (вернёт 403 для role=user и 200 для role=admin)
+curl http://localhost:3000/api/admin/dashboard \
+  -H "Authorization: Bearer <ADMIN_TOKEN>"
+
+# 7. Список всех пользователей (только admin)
+curl http://localhost:3000/api/admin/users \
+  -H "Authorization: Bearer <ADMIN_TOKEN>"

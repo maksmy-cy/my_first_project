@@ -1,0 +1,28 @@
+# Примеры curl-запросов для ПР21 (REST API: книги)
+
+# 1. Получить все книги
+curl http://localhost:3000/api/books
+
+# 2. Фильтрация и пагинация
+curl "http://localhost:3000/api/books?author=Иван&genre=Программирование&page=1&limit=10"
+
+# 3. Получить книгу по ID
+curl http://localhost:3000/api/books/1
+
+# 4. Создать книгу (POST)
+curl -X POST http://localhost:3000/api/books \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Чистый код","author":"Роберт Мартин","year":2008,"isbn":"123-456-789","genre":"Программирование"}'
+
+# 5. Полное обновление книги (PUT)
+curl -X PUT http://localhost:3000/api/books/1 \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Обновленное название","author":"Новый автор","year":2024,"isbn":"978-5-00001-001-1","genre":"Программирование","available":true}'
+
+# 6. Частичное обновление книги (PATCH)
+curl -X PATCH http://localhost:3000/api/books/1 \
+  -H "Content-Type: application/json" \
+  -d '{"available":false}'
+
+# 7. Удалить книгу (DELETE)
+curl -X DELETE http://localhost:3000/api/books/3

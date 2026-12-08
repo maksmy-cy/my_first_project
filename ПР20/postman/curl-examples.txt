@@ -1,0 +1,41 @@
+# Примеры curl-запросов для ПР20 (Express.js: настройка роутинга)
+
+# 1. Главная страница
+curl http://localhost:3000/
+
+# 2. Проверка здоровья и статуса
+curl http://localhost:3000/health
+curl http://localhost:3000/api/status
+
+# 3. Получить всех пользователей
+curl http://localhost:3000/api/users
+
+# 4. Фильтрация пользователей по роли и поиску
+curl "http://localhost:3000/api/users?role=user&search=Иван"
+
+# 5. Получить пользователя по ID
+curl http://localhost:3000/api/users/1
+
+# 6. Создать пользователя
+curl -X POST http://localhost:3000/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Анна Смирнова","email":"anna@example.com","role":"user"}'
+
+# 7. Обновить пользователя
+curl -X PUT http://localhost:3000/api/users/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Иван Петрович","role":"admin"}'
+
+# 8. Удалить пользователя
+curl -X DELETE http://localhost:3000/api/users/3
+
+# 9. Получить товары с фильтрами
+curl "http://localhost:3000/api/products?category=electronics&inStock=true&minPrice=5000"
+
+# 10. Создать товар
+curl -X POST http://localhost:3000/api/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Клавиатура","price":3500,"category":"electronics","inStock":true}'
+
+# 11. Проверка 404
+curl http://localhost:3000/api/unknown

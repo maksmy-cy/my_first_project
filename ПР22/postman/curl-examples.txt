@@ -1,0 +1,34 @@
+# Примеры curl-запросов для ПР22 (Библиотека: Express + Knex + SQLite)
+
+# 1. Получить все книги с пагинацией
+curl "http://localhost:3000/api/books?page=1&limit=3"
+
+# 2. Получить конкретную книгу
+curl http://localhost:3000/api/books/1
+
+# 3. Создать новую книгу
+curl -X POST http://localhost:3000/api/books \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Белая гвардия","author_id":1,"category_id":1,"isbn":"978-5-00001-999-9","year":1925}'
+
+# 4. Обновить книгу
+curl -X PUT http://localhost:3000/api/books/1 \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Мастер и Маргарита (Новое издание)","year":1967}'
+
+# 5. Удалить книгу
+curl -X DELETE http://localhost:3000/api/books/5
+
+# 6. Получить всех авторов
+curl http://localhost:3000/api/authors
+
+# 7. Получить автора с его книгами
+curl http://localhost:3000/api/authors/1/books
+
+# 8. Создать нового автора
+curl -X POST http://localhost:3000/api/authors \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Айзек Азимов","bio":"Писатель-фантаст, популяризатор науки."}'
+
+# 9. Получить категории
+curl http://localhost:3000/api/categories
